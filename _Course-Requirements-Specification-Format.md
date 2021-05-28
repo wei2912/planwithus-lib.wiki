@@ -1,0 +1,1 @@
+Course requirements are specified using the [YAML](https://yaml.org/) format and validated by schemas written in [JSON Schema](https://json-schema.org/).
