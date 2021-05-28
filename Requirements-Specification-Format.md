@@ -71,8 +71,12 @@ assign: [ulr-2015, 1k, 2k, 3k-4k, fos-2015, ue] # six blocks with priority
 
 ### `match` (optional)
 
-After the `assign` stage, the remaining modules are passed to the `match` stage which consists of a list of match rules. The `match` field can take either a single match rule or an array of match rules. By default, modules will be assigned if they meet **any** of the specified `match` rules; this can be changed with the `and`/`or` match rules.
+After the `assign` stage, the remaining modules are passed to the `match` stage which consists of a list of match rules. The `match` field can take either a single match rule or an array of match rules. By default, modules will be assigned if they meet **any** of the specified `match` rules.
 
 ### `satisfy` (optional)
 
 Lastly, the `satisfy` stage takes all modules that were assigned in the `assign` stage or matched in the `match` stage and passes them to a list of satisfy rules. The `satisfy` field can take either a single satisfy rule or an array of satisfy rules. By default, a block with no `satisfy` rules is taken to be **satisfied** and a block with multiple `satisfy` rules must satisfy all of the rules.
+
+## Child blocks
+
+Blocks can contain other blocks, which can be constructed in a similar fashion to the top-level block.
