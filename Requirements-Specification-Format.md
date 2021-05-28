@@ -29,6 +29,15 @@ Examples:
 ay: 2020 # course requirements for the AY20/21 cohort
 ```
 
+### `url` (optional)
+
+The `url` field is used to provide a [URL](https://en.wikipedia.org/wiki/URL) that links to the relevant course requirements.
+
+Examples:
+```
+url: https://www.science.nus.edu.sg/wp-content/uploads/2019/11/FacultyRequirements.pdf
+```
+
 ### `info` (optional)
 
 The `info` field is used to alert the user to any important information. This can be used in cases where the specified logic may not be sufficient to cover the entirety of a course's requirements.
