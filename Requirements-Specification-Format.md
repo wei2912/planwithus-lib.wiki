@@ -4,7 +4,7 @@ In `planwithus-lib`, course requirements are specified using the [YAML](https://
 
 A **block** is used to express the metadata and logic of graduation requirements. In addition, blocks can be subdivided into multiple blocks which can be reused in other course combinations.
 
-Each `.yml` file contains a single block which has an `id` corresponding to its filename (excluding the file extension `.yml`). For example, `cs-hons-2020.yml` contains a block with `id` set to `cs-hons-2020`.
+Each `.yml` file contains a single block which has an identifier corresponding to its filename (excluding the file extension `.yml`). For example, `cs-hons-2020.yml` contains a block with identifier `cs-hons-2020`.
 
 For the schema of a block, please refer to https://github.com/wei2912/planwithus-lib/blob/main/src/block/index.ts#L87-L117. Examples of blocks are available in https://github.com/wei2912/planwithus-lib/tree/main/examples.
 
