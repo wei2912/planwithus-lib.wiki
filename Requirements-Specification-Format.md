@@ -1,4 +1,8 @@
-In `planwithus-lib`, course requirements are specified using the [YAML](https://yaml.org/) format and validated by schemas written in [JSON Schema](https://json-schema.org/). You may study the syntax of existing course requirements by referring to any of the [example files](https://github.com/wei2912/planwithus-lib/tree/main/examples). Comments can be added to the files using the `#` symbol, which will cause `planwithus-lib` to ignore everything on the same line after the `#` symbol.
+In `planwithus-lib`, course requirements are specified using the [YAML](https://yaml.org/) format and validated by schemas written in [JSON Schema](https://json-schema.org/).
+
+While the following specification is meant to be exhaustive, it is likely that users will not require all of these constructs to build up their course requirements. Users are recommended to learn the syntax by referring to any of the [example files](https://github.com/wei2912/planwithus-lib/tree/main/examples) and looking at how similar courses are implemented. For further assistance, users are recommended to ask questions [on the Discussions forum](https://github.com/wei2912/planwithus-lib/discussions).
+
+As with any YAML file, comments can be added to the files using the `#` symbol, which will cause `planwithus-lib` to ignore everything on the same line after the `#` symbol.
 
 # Block
 
