@@ -100,6 +100,25 @@ match:
 
 Lastly, the `satisfy` stage takes all modules that were assigned in the `assign` stage or matched in the `match` stage and passes them to a list of satisfy rules. The `satisfy` field can take either a single satisfy rule or an array of satisfy rules. By default, a block with no `satisfy` rules is taken to be **satisfied** and a block with multiple `satisfy` rules must satisfy all of the rules.
 
+There are 5 types of satisfy rules:
+1. **Block ID satisfy**: A string representing a block identifier. For this rule to be **satisfied**, the specified block must be **satisfied** by the list of modules passed to it.
+2. **Block ID satisfy with info**: `blockId` field assigned to a block identifier, along with an `info` field which alerts the user with the given string whenever the satisfy rule is invoked.
+3. **MC satisfy**: A number or a string representing an "at least/most" inequality with a positive integer (e.g. `">=32"` or `"<=32"`). For this rule to be satisfied, the total number of MCs must satisfy the (in)equality.
+4. **And satisfy**: `and` field assigned to an array of satisfy rules. For the satisfy rule to be **satisfied**, **all** specified satisfy rules must be **satisfied**.
+5. **Or satisfy**: `or` field assigned to an array of satisfy rules. For the satisfy rule to be **satisfied**, **at least one** of the specified satisfy rules must be **satisfied**.
+
+Examples:
+```
+satisfy:
+  - 4k-above # block ID satisfy rule
+  - or: # or satisfy rule, with an array of satisfy rules
+      - cs-hons-2020-alg/prim-match # block ID satisfy rule
+      # block ID satisfy rule with info
+      - blockId: cs-hons-2020-ai/prim-match
+        info: "Looks like you're doing the AI focus area..."
+  - mc: ">=12" # MC satisfy rule
+```
+
 ## Child blocks
 
 Blocks can contain other blocks, which can be constructed in a similar fashion to the top-level block.
