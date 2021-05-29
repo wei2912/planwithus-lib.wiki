@@ -71,7 +71,30 @@ assign: [ulr-2015, 1k, 2k, 3k-4k, fos-2015, ue] # six blocks with priority
 
 ### `match` (optional)
 
-After the `assign` stage, the remaining modules are passed to the `match` stage which consists of a list of match rules. The `match` field can take either a single match rule or an array of match rules. By default, modules will be assigned if they meet **any** of the specified `match` rules.
+After the `assign` stage, the remaining modules are passed to the `match` stage which consists of a list of match rules. The `match` field can take either a single match rule or an array of match rules. By default, modules will be **matched** if they meet **any** of the specified match rules.
+
+There are 5 types of match rules:
+
+1. **Pattern match**: A pattern string that matches module names, e.g. `MA42xx*` which matches all MA-coded modules starting with "42" and with any suffix. All characters must be either a number or an uppercase letter, other than the special characters `x` (which represents any digit) and `*` (which is a wildcard that represents any string, including the empty string).
+2. **Pattern match with info**: A `pattern` field assigned to a pattern string, along with an `info` field which alerts the user with the given string whenever the match rule is invoked.
+3. **And match**: `and` field assigned to an array of match rules. For the match rule to be **matched**, **all** specified match rules must be **matched**.
+4. **Or match**: `or` field assigned to an array of match rules. For the match rule to be **matched**, **at least one** of the specified match rules must be **matched**.
+5. **Exclude match**: `exclude` field assigned to a match rule. This match rule removes all previously matched modules that match its specified match rule, regardless of whether its parent is an `and` or a `or` match rule.
+
+Examples:
+```
+match:
+  - and: # and match rule
+    - or: [CS1010, CS1010S, CS1010X] # or match rule, taking in an array of pattern match rules
+    - DSA1101 # pattern match rule
+  - or: # or match rule
+    - CS2103 # pattern match rule
+    # pattern match rule with info
+    - pattern: CS2103T
+      info: "Students taking CS2103T Software Engineering must take CS2101 Effective Communication for Computing Professionals in the same semester."
+  - exclude: "MA23xx*" # exclude match rule
+                       # this removes all modules matched by the previous rules that match "MA23xx"
+```
 
 ### `satisfy` (optional)
 
