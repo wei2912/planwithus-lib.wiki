@@ -4,7 +4,7 @@ In `planwithus-lib`, course requirements are specified using the [YAML](https://
 
 A **block** is used to express the metadata and logic of graduation requirements. In addition, blocks can be subdivided into multiple blocks which can be reused in other course combinations.
 
-Blocks are currently organised into three categories, `primary` (referring to primary majors), `2nd` (referring to second majors) and `minor` (referring to minors), as represented by their folder hierarchy. Each `.yml` file contains a single block (known as a **top-level block**) which has an identifier corresponding to its filename (excluding the file extension `.yml`). For example, `cs-hons-2020.yml` contains a top-level block with identifier `cs-hons-2020`. Beyond their categories, folder names are ignored; the two files `primary/cs-hons-2020.yml` and `primary/cs-hons-2020/cs-hons-2020.yml` will represent a primary major with the same block identifier `cs-hons-2020`.
+Blocks are currently organised into three categories, `primary` (referring to primary majors), `second` (referring to second majors) and `minor` (referring to minors), as represented by their folder hierarchy. Each `.yml` file contains a single block (known as a **top-level block**) which has an identifier corresponding to its filename (excluding the file extension `.yml`). For example, `cs-hons-2020.yml` contains a top-level block with identifier `cs-hons-2020`. Beyond their categories, folder names are ignored; the two files `primary/cs-hons-2020.yml` and `primary/cs-hons-2020/cs-hons-2020.yml` will represent a primary major with the same block identifier `cs-hons-2020`.
 
 ## Metadata Fields
 
